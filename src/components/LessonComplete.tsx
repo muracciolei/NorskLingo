@@ -1,5 +1,6 @@
 import { Check, Clock, Flame, Gem, Star, Target, Zap } from 'lucide-react'
 import { useStore } from '../store'
+import { curriculum } from '../data/curriculum'
 import type { CompletionSummary } from '../lib/progress'
 import type { LessonSession } from '../lib/session'
 import { formatDuration } from '../lib/dates'
@@ -25,6 +26,9 @@ export function LessonComplete({
       session.unit &&
         session.unit.lessons.every((lesson) => Boolean(state.completed[lesson.id])),
     )
+  const isLastUnit = Boolean(
+    session.unit && curriculum[curriculum.length - 1]?.id === session.unit.id,
+  )
 
   const title =
     summary.mode === 'practice'
@@ -145,10 +149,16 @@ export function LessonComplete({
 
         {unitDone && (
           <div className="unit-complete-banner">
-            <span>🏆</span>
+            <span>{isLastUnit ? '🎓' : '🏆'}</span>
             <div>
-              <strong>Unidad {session.unit?.number} completada</strong>
-              <p>Se desbloqueó la próxima unidad en tu camino.</p>
+              <strong>
+                {isLastUnit ? '¡Completaste el curso!' : `Unidad ${session.unit?.number} completada`}
+              </strong>
+              <p>
+                {isLastUnit
+                  ? 'Diez unidades y un montón de noruego. Puffi te hace una reverencia.'
+                  : 'Se desbloqueó la próxima unidad en tu camino.'}
+              </p>
             </div>
           </div>
         )}

@@ -40,7 +40,15 @@ npm run preview  # previsualiza el build de producción
 
 ## 📦 Deploy
 
-Cada push a `main` dispara el workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que compila el proyecto y lo publica en GitHub Pages con la base `/NorskLingo/`.
+El sitio se publica en **GitHub Pages desde la rama `gh-pages`** (igual que MaisonDePaix), usando la llave SSH del repo. Para actualizar:
+
+```bash
+npm run deploy
+```
+
+Ese comando compila, crea la rama `gh-pages` con el contenido de `dist/` y la pushea. GitHub Pages la publica automáticamente.
+
+> En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` → `/ (root)`**.
 
 ## 📚 Estructura
 

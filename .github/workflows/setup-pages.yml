@@ -34,7 +34,7 @@ jobs:
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
             "https://api.github.com/repos/$REPO/pages/builds")
-          echo "GET: $get"
-          echo "PUT: $put"
-          echo "POST: $post"
-          echo "::error::GET=$get PUT=$put POST=$post"
+          one() { printf '%s' "$1" | head -c 220 | tr '\n' ' '; }
+          echo "::warning title=GET Pages::$(one "$get")"
+          echo "::warning title=PUT Pages::$(one "$put")"
+          echo "::warning title=POST Build::$(one "$post")"

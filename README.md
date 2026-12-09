@@ -40,15 +40,17 @@ npm run preview  # previsualiza el build de producción
 
 ## 📦 Deploy
 
-El sitio se publica en **GitHub Pages desde la rama `gh-pages`** (igual que MaisonDePaix), usando la llave SSH del repo. Para actualizar:
+El sitio se publica en **GitHub Pages desde `main` / `(root)`**: la raíz del repo contiene el build ya compilado (`index.html`, `assets/` y los archivos PWA). Así no hace falta cambiar nada en la configuración de Pages.
+
+Para actualizar:
 
 ```bash
 npm run deploy
 ```
 
-Ese comando compila, crea la rama `gh-pages` con el contenido de `dist/` y la pushea. GitHub Pages la publica automáticamente.
+Ese comando compila, copia el resultado a la raíz, commitea y pushea `main`. También refresca la rama `gh-pages` por si se usa como alternativa.
 
-> En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → `gh-pages` → `/ (root)`**.
+> Si alguna vez Pages quedó apuntando a **GitHub Actions** o a **`gh-pages`**, la fuente correcta es **Deploy from a branch → `main` → `/ (root)`**.
 
 ## 📚 Estructura
 
